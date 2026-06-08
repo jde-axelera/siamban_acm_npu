@@ -1,0 +1,31 @@
+# Build siamban_acm_tracker against the Axelera SDK 1.6 runtime + OpenCV 4.
+#
+# Prereqs:  source <SDK_ROOT>/venv/bin/activate
+# Usage:    make -f Makefile_acm [SDK=/path/to/voyager-sdk]
+#           make -f Makefile_acm clean
+
+SDK ?= /home/ubuntu/1.6/voyager-sdk
+
+AXR_INC    = $(SDK)/venv/lib/python3.10/site-packages/axelera/include
+AXR_LIB    = $(SDK)/venv/lib/python3.10/site-packages/axelera/lib
+AXR_RTLIBS = $(SDK)/venv/lib/python3.10/site-packages/axelera_runtime.libs
+
+CV_FLAGS = $(shell pkg-config --cflags opencv4)
+CV_LIBS  = $(shell pkg-config --libs opencv4)
+
+CXX      ?= g++
+CXXFLAGS  = -O3 -std=c++17 -mavx2 -mfma -fno-math-errno -fno-trapping-math \
+            -pthread -Wall -Wno-unused-function \
+            -I$(AXR_INC) $(CV_FLAGS)
+LDFLAGS   = -L$(AXR_LIB) -laxruntime \
+            -Wl,-rpath,$(AXR_LIB) \
+            -Wl,-rpath,$(AXR_RTLIBS) \
+            $(CV_LIBS) -pthread
+
+TARGET = siamban_acm_tracker
+
+$(TARGET): siamban_acm_tracker.cpp
+	$(CXX) $(CXXFLAGS) -o $@ $< $(LDFLAGS)
+
+clean:
+	rm -f $(TARGET)

@@ -1,0 +1,29 @@
+# axcompile outputs (large, recompiled per host)
+compiled/
+
+# Exported ONNX (~507 MB total, can be regenerated via export_onnx.py)
+onnx/
+
+# Compiled C++ binary
+cpp/siamban_acm_tracker
+
+# Python caches
+__pycache__/
+*.pyc
+*.pyo
+
+# axcompile / pickle memoization caches
+.pkl_memoize_py3/
+
+# Training artifacts
+snapshot/
+logs/
+*.pth
+*.pt
+
+# Calibration images (large + may be domain-specific)
+cal_images/
+
+# Editor / OS junk
+.DS_Store
+*.swp
